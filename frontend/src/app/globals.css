@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* White canvas, soft grey surfaces, near-black ink. Brand: NASA blue (primary) + red (accent). */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-muted: #6b6b6b;
+  --color-faint: #a3a3a3;
+  --color-line: #ececec;
+  --color-surface: #f5f5f5;
+  --color-primary: #08539e;
+  --color-accent: #f63d23;
+  --color-sidebar: #edf3fa;
+  --color-sidebar-line: #dbe6f2;
+  --color-danger: #d92d20;
+  --color-good: #067647;
+  --color-good-bg: #ecfdf3;
+  --color-bad: #b42318;
+  --color-bad-bg: #fef3f2;
+  --color-warn: #b54708;
+  --color-warn-bg: #fffaeb;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Inline so the variable resolves where it's set (the .site wrapper), not on :root. */
+@theme inline {
+  --font-display: var(--font-unbounded), var(--font-geist-sans), ui-sans-serif, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* No motion in the dashboard. The public site (.site) has a little, and none
+   for visitors who ask for reduced motion. */
+body:not(:has(.site)) *,
+body:not(:has(.site)) *::before,
+body:not(:has(.site)) *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+html:has(.site) {
+  scroll-behavior: smooth;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbit-back {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Starfield for the hero: a few layers of tiny dots. */
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 34%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 82%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 86% 56%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 92%, #fff 50%, transparent 51%);
+  background-size: 420px 420px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%236b6b6b' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
