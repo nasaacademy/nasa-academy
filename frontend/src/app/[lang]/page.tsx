@@ -37,7 +37,7 @@ export default async function LandingPage({ params }: PageProps<"/[lang]">) {
         <Courses t={t.courses} />
         <Gallery t={t.gallery} />
         <Results t={t.results} courses={t.courses.items} />
-        <Contact t={t.contact} address={SITE.address?.[lang] ?? null} />
+        <Contact t={t.contact} address={SITE.address} />
       </main>
       <Footer t={t} />
     </>
