@@ -13,7 +13,6 @@ import {
   FormError,
   IconButton,
   Input,
-  Kbd,
   Modal,
   MoneyInput,
   PercentInput,
@@ -47,10 +46,10 @@ function Mentors({ initialQuery }: { initialQuery: string }) {
 
   return (
     <>
-      <PageHeader title="Mentors" subtitle={`${mentors.length} mentors on the team`}>
+      <PageHeader title="Mentors" subtitle={`${mentors.length} on the team`}>
         <SearchBox value={query} onChange={setQuery} placeholder="Name, subject, phone…" />
-        <Button variant="primary" onClick={editor.create}>
-          <Plus size={16} /> Add mentor <Kbd className="ml-1 border-white/25 text-white/70">N</Kbd>
+        <Button variant="primary" onClick={editor.create} title="Shortcut: N">
+          <Plus size={16} /> Add mentor
         </Button>
       </PageHeader>
 
@@ -62,24 +61,18 @@ function Mentors({ initialQuery }: { initialQuery: string }) {
             const own = groups.filter((g) => g.mentor_id === m.id);
             const studentCount = own.reduce((n, g) => n + (stats.get(g.id)?.students ?? 0), 0);
             return (
-              <article key={m.id} className="flex flex-col rounded-3xl bg-surface p-5">
+              <article key={m.id} className="flex flex-col rounded-2xl border border-line bg-white p-5">
                 <div className="flex items-start gap-3">
-                  <span className="[&>span]:bg-white">
-                    <Avatar text={initials(m)} />
-                  </span>
+                  <Avatar text={initials(m)} />
                   <div className="min-w-0 flex-1">
                     <h2 className="truncate text-[17px] font-semibold tracking-[-0.02em]">{fullName(m)}</h2>
                     <p className="truncate text-[13px] text-muted">{m.subjects || "—"}</p>
                   </div>
-                  <div className="-mt-1 -mr-2 flex shrink-0">
-                    <IconButton label="Edit" onClick={() => editor.edit(m)} className="hover:bg-white">
+                  <div className="-mt-2 -mr-2 flex shrink-0">
+                    <IconButton label="Edit" onClick={() => editor.edit(m)}>
                       <Pencil size={15} />
                     </IconButton>
-                    <IconButton
-                      label="Delete"
-                      onClick={() => onDelete(m)}
-                      className="hover:bg-white hover:text-danger"
-                    >
+                    <IconButton label="Delete" onClick={() => onDelete(m)} className="hover:text-danger">
                       <Trash2 size={15} />
                     </IconButton>
                   </div>
@@ -88,34 +81,36 @@ function Mentors({ initialQuery }: { initialQuery: string }) {
                 {m.phone && (
                   <a
                     href={`tel:${m.phone.replace(/[^\d+]/g, "")}`}
-                    className="mt-4 flex w-fit items-center gap-2 text-[13px] text-ink hover:underline"
+                    className="mt-4 flex w-fit items-center gap-2 text-sm text-ink hover:underline"
                   >
                     <Phone size={13} className="text-muted" /> {m.phone}
                   </a>
                 )}
-                {m.notes && <p className="mt-2 text-[13px] text-muted">{m.notes}</p>}
+                {m.notes && <p className="mt-2 line-clamp-2 text-sm text-muted">{m.notes}</p>}
 
                 <p className="mt-4 flex flex-wrap gap-1.5">
                   {own.length === 0 && <span className="text-[13px] text-muted">No groups</span>}
                   {own.map((g) => (
-                    <span key={g.id} className="rounded-full bg-white px-2.5 py-1 text-xs">
+                    <span key={g.id} className="rounded-lg bg-surface px-2.5 py-1 text-xs text-ink">
                       {g.name}
                     </span>
                   ))}
                 </p>
 
-                <dl className="mt-auto grid grid-cols-2 gap-2 pt-5">
-                  <div className="rounded-2xl bg-white p-3">
-                    <dt className="text-xs text-muted">Monthly income</dt>
-                    <dd className="mt-1 text-xl font-semibold">
-                      <Money value={mentorIncome(m, groups, stats)} />
-                    </dd>
-                  </div>
-                  <div className="rounded-2xl bg-white p-3">
-                    <dt className="text-xs text-muted">Students</dt>
-                    <dd className="mt-1 text-xl font-semibold tabular-nums">{studentCount}</dd>
-                  </div>
-                </dl>
+                <div className="mt-auto pt-5">
+                  <dl className="flex gap-8 border-t border-line pt-4 text-sm">
+                    <div>
+                      <dt className="text-muted">Monthly pay</dt>
+                      <dd className="mt-0.5 text-lg font-semibold">
+                        <Money value={mentorIncome(m, groups, stats)} />
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">Students</dt>
+                      <dd className="mt-0.5 text-lg font-semibold tabular-nums">{studentCount}</dd>
+                    </div>
+                  </dl>
+                </div>
               </article>
             );
           })}

@@ -1,14 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Unbounded } from "next/font/google";
 import { LOCALES, isLocale } from "@/lib/i18n";
 import { DICTIONARIES } from "./dictionaries";
-
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["500", "600", "700"],
-});
 
 export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
@@ -33,7 +26,7 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <div lang={lang} className={`site ${unbounded.variable} min-h-dvh bg-white text-ink`}>
+    <div lang={lang} className="site min-h-dvh bg-white text-ink">
       {children}
     </div>
   );

@@ -22,7 +22,7 @@ export default function AccessPage() {
 
   return (
     <>
-      <PageHeader title="Access" subtitle="People who can sign in and see this dashboard." />
+      <PageHeader title="Access" subtitle="Who can sign in to this dashboard" />
 
       {isOwner ? (
         <form onSubmit={add} className="mb-8 flex flex-wrap items-center gap-2">
@@ -32,7 +32,7 @@ export default function AccessPage() {
             placeholder="name@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="h-9 min-w-60 flex-1 rounded-full border border-line px-4 text-sm outline-none placeholder:text-faint focus:border-primary"
+            className="h-10 min-w-60 flex-1 rounded-xl border border-line px-3.5 text-sm outline-none placeholder:text-faint focus:border-primary"
           />
           <FilterSelect value={role} onChange={(v) => setRole(v as StaffRole)}>
             <option value="admin">Admin</option>
@@ -48,7 +48,7 @@ export default function AccessPage() {
           )}
         </form>
       ) : (
-        <p className="mb-8 rounded-3xl bg-surface px-5 py-4 text-sm text-muted">
+        <p className="mb-8 rounded-xl bg-surface px-4 py-3 text-sm text-muted">
           Only owners can change who has access.
         </p>
       )}

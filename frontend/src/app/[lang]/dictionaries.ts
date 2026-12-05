@@ -2,22 +2,22 @@ import type { Locale } from "@/lib/i18n";
 import type { CourseKey } from "./site";
 
 type Item = { title: string; text: string };
+type Fact = { value: string; label: string };
 
 export type Dictionary = {
   meta: { title: string; description: string };
   langName: string;
-  nav: { courses: string; gallery: string; results: string; contact: string; cta: string; menu: string };
+  nav: { about: string; courses: string; gallery: string; contact: string; cta: string; menu: string };
   hero: {
     badge: string;
     title: [before: string, highlight: string, after: string];
     subtitle: string;
     primary: string;
     secondary: string;
-    stats: { value: string; label: string }[];
-    orbit: string[];
+    stats: Fact[];
   };
+  about: { title: string; text: string; facts: Fact[]; photoAlt: string };
   courses: {
-    eyebrow: string;
     title: string;
     subtitle: string;
     price: (amount: string) => string;
@@ -25,9 +25,8 @@ export type Dictionary = {
     more: string;
     items: Record<CourseKey, { name: string; text: string; tags: string[] }>;
   };
-  gallery: { eyebrow: string; title: string; subtitle: string; more: string; captions: string[] };
+  gallery: { title: string; subtitle: string; more: string; captions: string[] };
   results: {
-    eyebrow: string;
     title: string;
     subtitle: string;
     outcomes: Item[];
@@ -35,13 +34,16 @@ export type Dictionary = {
     channel: Item & { action: string };
   };
   contact: {
-    eyebrow: string;
     title: string;
     subtitle: string;
-    telegram: Item & { action: string };
-    instagram: Item & { action: string };
+    telegram: { title: string; action: string };
+    instagram: { title: string; action: string };
     phone: string;
+    call: string;
     address: string;
+    map: string;
+    hours: string;
+    hoursValue: string;
   };
   footer: { tagline: string; rights: string; staff: string };
 };
@@ -50,98 +52,102 @@ const uz: Dictionary = {
   meta: {
     title: "NASA Academy — o'quv markazi",
     description:
-      "Ingliz tili, IELTS va CEFR, matematika, IT, kimyo, biologiya, rus tili, tarix va huquq kurslari. Tajribali ustozlar bilan o'qing.",
+      "IT, ingliz tili (CEFR, IELTS), matematika, kimyo va biologiya, rus va turk tili, tarix va huquq kurslari. Buxoro tumani, Rabotiqalmoq MFY.",
   },
   langName: "O'zbekcha",
   nav: {
+    about: "Biz haqimizda",
     courses: "Kurslar",
     gallery: "Galereya",
-    results: "Natijalar",
     contact: "Aloqa",
     cta: "Kursga yozilish",
     menu: "Menyu",
   },
   hero: {
-    badge: "Yangi o'quvchilarni kutamiz",
+    badge: "Buxoroda “Ko'mak” loyihasi orqali ochilgan birinchi markaz",
     title: ["Bilim — kelajakka ", "parvoz", " uchun yoqilg'i"],
     subtitle:
-      "Ingliz tili, IELTS, matematika, IT va boshqa fanlarni tajribali ustozlar bilan o'rganing. Farzandingiz uchun aniq maqsad, puxta bilim va ishonchli natija.",
+      "IT, ingliz tili, matematika, kimyo va biologiya hamda boshqa yo'nalishlarda tajribali ustozlar bilan kelajak kasbini egallang.",
     primary: "Kursga yozilish",
     secondary: "Kurslarni ko'rish",
     stats: [
-      { value: "8", label: "yo'nalish" },
-      { value: "7", label: "tajribali ustoz" },
-      { value: "3–5", label: "dars haftasiga" },
+      { value: "105", label: "o'quvchi tahsil olmoqda" },
+      { value: "5", label: "tajribali ustoz" },
+      { value: "30+", label: "yillik ustozlar tajribasi" },
     ],
-    orbit: ["Ingliz tili", "IELTS", "Matematika", "IT", "Kimyo", "Biologiya", "Rus tili", "Tarix"],
+  },
+  about: {
+    title: "NASA Academy nima?",
+    text: "Yevropada o'qib kelgan tadbirkor va dasturchi Doston Nabotov tomonidan ochilgan zamonaviy o'quv markazi. Markaz 2026-yil 1-martda 10 nafar o'quvchi bilan ish boshladi — bugun bizda 105 nafar o'quvchi tahsil olmoqda.",
+    facts: [
+      { value: "1-mart 2026", label: "tashkil topgan sana" },
+      { value: "№1", label: "Buxoroda “Ko'mak” loyihasi orqali ochilgan birinchi o'quv markazi" },
+      { value: "21-maktab", label: "hamkor maktabimiz" },
+      { value: "5,0 ★", label: "Google Maps bahosi" },
+    ],
+    photoAlt: "NASA Academy binosi",
   },
   courses: {
-    eyebrow: "Kurslar",
-    title: "O'zingizga mos yo'nalishni tanlang",
-    subtitle: "Boshlang'ich darajadan imtihonga tayyorgarlikkacha — har bir yo'nalishda bosqichma-bosqich dastur.",
+    title: "6 ta yo'nalish — bitta maqsad",
+    subtitle: "Boshlang'ich darajadan sertifikat va oliy ta'limga kirishgacha — har bir yo'nalishda bosqichma-bosqich dastur.",
     price: (amount) => `${amount} so'mdan / oy`,
     askPrice: "Narxini so'rang",
     more: "Batafsil",
     items: {
       english: {
         name: "Ingliz tili",
-        text: "Grammatika, so'z boyligi va erkin so'zlashuv — Beginner darajasidan boshlab.",
-        tags: ["Beginner", "Elementary", "Maktab o'quvchilari"],
+        text: "General English, CEFR va IELTS sertifikatiga tayyorlov. Intensiv va individual kurslar.",
+        tags: ["General English", "CEFR", "IELTS"],
       },
-      ielts: {
-        name: "IELTS va CEFR",
-        text: "Imtihon formatidagi mashg'ulotlar, mock testlar va ballni oshirish strategiyalari.",
-        tags: ["IELTS", "CEFR", "Mock test"],
+      it: {
+        name: "IT dasturlash",
+        text: "Kompyuter savodxonligi, web dizayn, web dasturlash va sun'iy intellekt — real loyihalar bilan.",
+        tags: ["Web dizayn", "Frontend", "Backend", "Sun'iy intellekt"],
       },
       math: {
         name: "Matematika",
-        text: "Mustahkam asos va mantiqiy fikrlash — boshlang'ich sinflardan boshlab.",
-        tags: ["Boshlang'ich", "Mantiq"],
+        text: "Prezident maktablariga va yuqori sinf o'quvchilarini SAT sertifikatiga tayyorlov.",
+        tags: ["Prezident maktablari", "SAT"],
       },
-      it: {
-        name: "IT",
-        text: "Kompyuter savodxonligi va dasturlash asoslari — amaliy loyihalar orqali.",
-        tags: ["Dasturlash", "Loyihalar"],
+      science: {
+        name: "Kimyo va biologiya",
+        text: "Sertifikatga va tibbiyot universitetlariga kirishga tayyorlov.",
+        tags: ["Sertifikat", "Tibbiyot OTM"],
       },
-      chemistry: {
-        name: "Kimyo",
-        text: "Nazariya va masala yechish — maktab dasturi va imtihonlarga tayyorgarlik.",
-        tags: ["Maktab", "Abituriyent"],
-      },
-      biology: {
-        name: "Biologiya",
-        text: "Tirik tabiat sirlari — tushunib o'rganish va imtihonga puxta tayyorgarlik.",
-        tags: ["Maktab", "Abituriyent"],
-      },
-      russian: {
-        name: "Rus tili",
-        text: "So'zlashuv, grammatika va savodxonlik — kundalik muloqot va o'qish uchun.",
-        tags: ["So'zlashuv", "Grammatika"],
+      languages: {
+        name: "Rus tili va turk tili",
+        text: "Sertifikatga va nufuzli universitetlarga (masalan, Moskva) kirishga tayyorlov, qulay so'zlashuv.",
+        tags: ["Sertifikat", "So'zlashuv"],
       },
       history: {
         name: "Tarix va huquq",
-        text: "Oliy ta'limga kirish imtihonlariga chuqurlashtirilgan tayyorgarlik.",
-        tags: ["Abituriyent", "Test"],
+        text: "Sertifikatga va oliy o'quv yurtlariga kirishga tayyorlov.",
+        tags: ["Sertifikat", "Abituriyent"],
       },
     },
   },
   gallery: {
-    eyebrow: "Galereya",
-    title: "Markazimizdagi hayot",
-    subtitle: "Darslar, tadbirlar va yutuqlarimizdan lavhalar.",
+    title: "Hayotimizdan lavhalar",
+    subtitle: "O'quvchilarimiz, darslar va tadbirlardan lavhalar.",
     more: "Instagramda ko'proq",
-    captions: ["Dars jarayoni", "IELTS mock test", "IT xonasi", "Guruh mashg'uloti", "Sertifikatlar", "Tadbirlar"],
+    captions: [
+      "Bizning o'quvchilar",
+      "IELTS marafon — Buxoro",
+      "Zamonaviy sinfxonalar",
+      "“Yoshlar tashabbuslari marafoni”da",
+      "Rivojlanish rejasi taqdimoti",
+      "Rahbarlarning markazga tashrifi",
+    ],
   },
   results: {
-    eyebrow: "Natijalar",
-    title: "Maqsad — aniq natija",
+    title: "Chet tili + IT = ochiq eshiklar",
     subtitle:
-      "Har bir yo'nalishda o'quvchi nimaga erishishini oldindan belgilaymiz va unga bosqichma-bosqich olib boramiz.",
+      "Til sertifikati va IT kasbini egallash uchun o'quvchiga taxminan 1,5 yil kerak bo'ladi. Maqsadni oldindan belgilaymiz va unga bosqichma-bosqich olib boramiz.",
     outcomes: [
-      { title: "IELTS va CEFR sertifikati", text: "Mock testlar bilan real imtihonga tayyorlanish va maqsadli ballga erishish." },
-      { title: "Oliy ta'limga kirish", text: "Tarix, huquq, kimyo, biologiya va matematikadan abituriyentlar uchun puxta tayyorgarlik." },
-      { title: "Erkin muloqot", text: "Ingliz va rus tillarida ishonch bilan gapirish — darsdan tashqarida ham." },
-      { title: "Kelajak kasblari", text: "IT asoslari va amaliy loyihalar orqali zamonaviy ko'nikmalar." },
+      { title: "IELTS va CEFR sertifikati", text: "Xorijda o'qish, grantlar va yaxshi ish o'rinlari kaliti." },
+      { title: "Oliy ta'limga kirish", text: "Tibbiyot va nufuzli universitetlar hamda Prezident maktablariga puxta tayyorgarlik." },
+      { title: "Erkin muloqot", text: "Ingliz, rus va turk tillarida ishonch bilan gapirish." },
+      { title: "IT kasbi", text: "Web dizayn, frontend, backend va sun'iy intellekt — real loyihalar bilan." },
     ],
     wall: "Faxrlarimiz",
     channel: {
@@ -151,16 +157,19 @@ const uz: Dictionary = {
     },
   },
   contact: {
-    eyebrow: "Aloqa",
-    title: "Savollaringiz bormi? Bog'laning!",
-    subtitle: "Kurslar, narxlar va dars jadvali haqida ma'lumot olish uchun bizga yozing.",
-    telegram: { title: "Telegram", text: "Yangiliklar, e'lonlar va natijalar", action: "Obuna bo'lish" },
-    instagram: { title: "Instagram", text: "Darslardan lavhalar va tadbirlar", action: "Kuzatish" },
+    title: "Biz bilan bog'laning",
+    subtitle: "Kurslar, narxlar va dars jadvali haqida ma'lumot olish uchun qo'ng'iroq qiling yoki yozing.",
+    telegram: { title: "Telegram", action: "Yozish" },
+    instagram: { title: "Instagram", action: "Kuzatish" },
     phone: "Telefon",
+    call: "Qo'ng'iroq",
     address: "Manzil",
+    map: "Xaritada",
+    hours: "Ish vaqti",
+    hoursValue: "Du–Sha 9:00–19:00 · Yak 9:00–14:00",
   },
   footer: {
-    tagline: "Bilim bilan kelajak sari.",
+    tagline: "Kelajak kasbini egalla.",
     rights: "Barcha huquqlar himoyalangan.",
     staff: "Xodimlar uchun",
   },
@@ -170,97 +179,102 @@ const ru: Dictionary = {
   meta: {
     title: "NASA Academy — учебный центр",
     description:
-      "Курсы английского, IELTS и CEFR, математики, IT, химии, биологии, русского языка, истории и права. Учитесь у опытных преподавателей.",
+      "Курсы IT, английского (CEFR, IELTS), математики, химии и биологии, русского и турецкого, истории и права. Бухарский район, МСГ Работикалмок.",
   },
   langName: "Русский",
   nav: {
+    about: "О нас",
     courses: "Курсы",
     gallery: "Галерея",
-    results: "Результаты",
     contact: "Контакты",
     cta: "Записаться",
     menu: "Меню",
   },
   hero: {
-    badge: "Ждём новых учеников",
+    badge: "Первый центр в Бухаре, открытый по проекту «Кўмак»",
     title: ["Знания — топливо для ", "взлёта", " в будущее"],
     subtitle:
-      "Английский, IELTS, математика, IT и другие предметы с опытными преподавателями. Чёткая цель, крепкие знания и уверенный результат для вашего ребёнка.",
+      "IT, английский, математика, химия и биология и другие направления — освойте профессию будущего с опытными преподавателями.",
     primary: "Записаться на курс",
     secondary: "Смотреть курсы",
     stats: [
-      { value: "8", label: "направлений" },
-      { value: "7", label: "опытных преподавателей" },
-      { value: "3–5", label: "занятий в неделю" },
+      { value: "105", label: "учеников сейчас" },
+      { value: "5", label: "опытных преподавателей" },
+      { value: "30+", label: "лет общего опыта преподавателей" },
     ],
-    orbit: ["Английский", "IELTS", "Математика", "IT", "Химия", "Биология", "Русский", "История"],
+  },
+  about: {
+    title: "Что такое NASA Academy?",
+    text: "Современный учебный центр, основанный предпринимателем и программистом Достоном Наботовым, получившим образование в Европе. Центр начал работу 1 марта 2026 года с 10 учениками — сегодня у нас учатся 105 человек.",
+    facts: [
+      { value: "1 марта 2026", label: "дата основания" },
+      { value: "№1", label: "первый учебный центр в Бухаре, открытый по проекту «Кўмак»" },
+      { value: "Школа №21", label: "наш партнёр" },
+      { value: "5,0 ★", label: "оценка в Google Maps" },
+    ],
+    photoAlt: "Здание NASA Academy",
   },
   courses: {
-    eyebrow: "Курсы",
-    title: "Выберите своё направление",
-    subtitle: "От начального уровня до подготовки к экзаменам — пошаговая программа по каждому направлению.",
+    title: "6 направлений — одна цель",
+    subtitle: "От начального уровня до сертификата и поступления в вуз — пошаговая программа по каждому направлению.",
     price: (amount) => `от ${amount} сум / мес`,
     askPrice: "Цена по запросу",
     more: "Подробнее",
     items: {
       english: {
         name: "Английский язык",
-        text: "Грамматика, словарный запас и свободная речь — с уровня Beginner.",
-        tags: ["Beginner", "Elementary", "Школьникам"],
+        text: "General English, подготовка к CEFR и IELTS. Интенсивные и индивидуальные курсы.",
+        tags: ["General English", "CEFR", "IELTS"],
       },
-      ielts: {
-        name: "IELTS и CEFR",
-        text: "Занятия в формате экзамена, пробные тесты и стратегии повышения балла.",
-        tags: ["IELTS", "CEFR", "Mock test"],
+      it: {
+        name: "IT и программирование",
+        text: "Компьютерная грамотность, веб-дизайн, веб-программирование и искусственный интеллект — на реальных проектах.",
+        tags: ["Веб-дизайн", "Frontend", "Backend", "ИИ"],
       },
       math: {
         name: "Математика",
-        text: "Крепкая база и логическое мышление — начиная с младших классов.",
-        tags: ["Начальный", "Логика"],
+        text: "Подготовка к президентским школам и к сертификату SAT для старшеклассников.",
+        tags: ["Президентские школы", "SAT"],
       },
-      it: {
-        name: "IT",
-        text: "Компьютерная грамотность и основы программирования на практических проектах.",
-        tags: ["Программирование", "Проекты"],
+      science: {
+        name: "Химия и биология",
+        text: "Подготовка к сертификату и поступлению в медицинские вузы.",
+        tags: ["Сертификат", "Медвузы"],
       },
-      chemistry: {
-        name: "Химия",
-        text: "Теория и решение задач — школьная программа и подготовка к экзаменам.",
-        tags: ["Школа", "Абитуриентам"],
-      },
-      biology: {
-        name: "Биология",
-        text: "Тайны живой природы — понимание предмета и надёжная подготовка к экзаменам.",
-        tags: ["Школа", "Абитуриентам"],
-      },
-      russian: {
-        name: "Русский язык",
-        text: "Разговорная речь, грамматика и грамотность — для общения и учёбы.",
-        tags: ["Разговорный", "Грамматика"],
+      languages: {
+        name: "Русский и турецкий языки",
+        text: "Подготовка к сертификату и поступлению в престижные вузы (например, в Москве), свободная разговорная речь.",
+        tags: ["Сертификат", "Разговорный"],
       },
       history: {
         name: "История и право",
-        text: "Углублённая подготовка к вступительным экзаменам в вузы.",
-        tags: ["Абитуриентам", "Тесты"],
+        text: "Подготовка к сертификату и поступлению в вузы.",
+        tags: ["Сертификат", "Абитуриентам"],
       },
     },
   },
   gallery: {
-    eyebrow: "Галерея",
-    title: "Жизнь нашего центра",
-    subtitle: "Моменты с уроков, мероприятий и наших достижений.",
+    title: "Моменты нашей жизни",
+    subtitle: "Наши ученики, занятия и мероприятия.",
     more: "Больше в Instagram",
-    captions: ["На уроке", "Пробный IELTS", "IT-класс", "Групповое занятие", "Сертификаты", "Мероприятия"],
+    captions: [
+      "Наши ученики",
+      "IELTS-марафон — Бухара",
+      "Современные классы",
+      "На «Марафоне молодёжных инициатив»",
+      "Презентация плана развития",
+      "Визит руководителей в центр",
+    ],
   },
   results: {
-    eyebrow: "Результаты",
-    title: "Цель — конкретный результат",
-    subtitle: "По каждому направлению мы заранее ставим цель и шаг за шагом ведём ученика к ней.",
+    title: "Иностранный язык + IT = открытые двери",
+    subtitle:
+      "Чтобы получить языковой сертификат и освоить IT-профессию, ученику нужно около 1,5 лет. Мы заранее ставим цель и шаг за шагом ведём к ней.",
     outcomes: [
-      { title: "Сертификат IELTS и CEFR", text: "Подготовка к реальному экзамену через пробные тесты и выход на целевой балл." },
-      { title: "Поступление в вуз", text: "Надёжная подготовка абитуриентов по истории, праву, химии, биологии и математике." },
-      { title: "Свободное общение", text: "Уверенная речь на английском и русском — и за пределами класса." },
-      { title: "Профессии будущего", text: "Современные навыки через основы IT и практические проекты." },
+      { title: "Сертификат IELTS и CEFR", text: "Ключ к учёбе за рубежом, грантам и хорошей работе." },
+      { title: "Поступление в вуз", text: "Надёжная подготовка в медицинские и престижные вузы и президентские школы." },
+      { title: "Свободное общение", text: "Уверенная речь на английском, русском и турецком." },
+      { title: "Профессия в IT", text: "Веб-дизайн, frontend, backend и ИИ — на реальных проектах." },
     ],
     wall: "Наша гордость",
     channel: {
@@ -270,16 +284,19 @@ const ru: Dictionary = {
     },
   },
   contact: {
-    eyebrow: "Контакты",
-    title: "Остались вопросы? Свяжитесь с нами!",
-    subtitle: "Напишите нам, чтобы узнать о курсах, ценах и расписании.",
-    telegram: { title: "Telegram", text: "Новости, объявления и результаты", action: "Подписаться" },
-    instagram: { title: "Instagram", text: "Моменты с уроков и мероприятий", action: "Подписаться" },
+    title: "Свяжитесь с нами",
+    subtitle: "Позвоните или напишите, чтобы узнать о курсах, ценах и расписании.",
+    telegram: { title: "Telegram", action: "Написать" },
+    instagram: { title: "Instagram", action: "Подписаться" },
     phone: "Телефон",
+    call: "Позвонить",
     address: "Адрес",
+    map: "На карте",
+    hours: "Часы работы",
+    hoursValue: "Пн–Сб 9:00–19:00 · Вс 9:00–14:00",
   },
   footer: {
-    tagline: "Со знаниями — в будущее.",
+    tagline: "Освой профессию будущего.",
     rights: "Все права защищены.",
     staff: "Для сотрудников",
   },
@@ -289,97 +306,102 @@ const en: Dictionary = {
   meta: {
     title: "NASA Academy — learning center",
     description:
-      "English, IELTS and CEFR, maths, IT, chemistry, biology, Russian, history and law courses. Learn with experienced teachers.",
+      "IT, English (CEFR, IELTS), maths, chemistry and biology, Russian and Turkish, history and law courses. Bukhara district, Rabotiqalmoq.",
   },
   langName: "English",
   nav: {
+    about: "About",
     courses: "Courses",
     gallery: "Gallery",
-    results: "Results",
     contact: "Contact",
     cta: "Enroll",
     menu: "Menu",
   },
   hero: {
-    badge: "New students welcome",
+    badge: "The first center in Bukhara opened through the “Ko'mak” program",
     title: ["Knowledge is the fuel for your ", "launch", " into the future"],
     subtitle:
-      "English, IELTS, maths, IT and more with experienced teachers. A clear goal, solid knowledge and real results for your child.",
+      "IT, English, maths, chemistry and biology and more — master the profession of the future with experienced teachers.",
     primary: "Enroll in a course",
     secondary: "See courses",
     stats: [
-      { value: "8", label: "subjects" },
-      { value: "7", label: "experienced teachers" },
-      { value: "3–5", label: "lessons a week" },
+      { value: "105", label: "students today" },
+      { value: "5", label: "experienced teachers" },
+      { value: "30+", label: "years of combined teaching experience" },
     ],
-    orbit: ["English", "IELTS", "Maths", "IT", "Chemistry", "Biology", "Russian", "History"],
+  },
+  about: {
+    title: "What is NASA Academy?",
+    text: "A modern learning center founded by Doston Nabotov, an entrepreneur and programmer who studied in Europe. We opened on 1 March 2026 with 10 students — today 105 students study with us.",
+    facts: [
+      { value: "1 Mar 2026", label: "founded" },
+      { value: "No. 1", label: "the first learning center in Bukhara opened through the “Ko'mak” program" },
+      { value: "School 21", label: "our partner school" },
+      { value: "5.0 ★", label: "Google Maps rating" },
+    ],
+    photoAlt: "The NASA Academy building",
   },
   courses: {
-    eyebrow: "Courses",
-    title: "Choose the right path",
-    subtitle: "From first steps to exam preparation — a step-by-step program in every subject.",
+    title: "6 subjects, one goal",
+    subtitle: "From first steps to certificates and university admission — a step-by-step program in every subject.",
     price: (amount) => `from ${amount} UZS / mo`,
     askPrice: "Ask for price",
     more: "Learn more",
     items: {
       english: {
         name: "English",
-        text: "Grammar, vocabulary and confident speaking — starting from Beginner.",
-        tags: ["Beginner", "Elementary", "School students"],
+        text: "General English, CEFR and IELTS preparation. Intensive and one-to-one courses.",
+        tags: ["General English", "CEFR", "IELTS"],
       },
-      ielts: {
-        name: "IELTS & CEFR",
-        text: "Exam-format lessons, mock tests and strategies to raise your score.",
-        tags: ["IELTS", "CEFR", "Mock test"],
+      it: {
+        name: "IT & programming",
+        text: "Computer literacy, web design, web development and artificial intelligence — with real projects.",
+        tags: ["Web design", "Frontend", "Backend", "AI"],
       },
       math: {
         name: "Maths",
-        text: "A strong foundation and logical thinking — from primary school up.",
-        tags: ["Primary", "Logic"],
+        text: "Preparation for Presidential Schools, and SAT preparation for high-school students.",
+        tags: ["Presidential Schools", "SAT"],
       },
-      it: {
-        name: "IT",
-        text: "Computer literacy and programming basics through hands-on projects.",
-        tags: ["Programming", "Projects"],
+      science: {
+        name: "Chemistry & Biology",
+        text: "Certificate preparation and admission to medical universities.",
+        tags: ["Certificate", "Medical school"],
       },
-      chemistry: {
-        name: "Chemistry",
-        text: "Theory and problem solving — school curriculum and exam preparation.",
-        tags: ["School", "Applicants"],
-      },
-      biology: {
-        name: "Biology",
-        text: "The secrets of living nature — real understanding and solid exam prep.",
-        tags: ["School", "Applicants"],
-      },
-      russian: {
-        name: "Russian",
-        text: "Speaking, grammar and literacy — for everyday life and study.",
-        tags: ["Speaking", "Grammar"],
+      languages: {
+        name: "Russian & Turkish",
+        text: "Certificate preparation, admission to top universities (for example in Moscow) and confident conversation.",
+        tags: ["Certificate", "Speaking"],
       },
       history: {
         name: "History & Law",
-        text: "In-depth preparation for university entrance exams.",
-        tags: ["Applicants", "Tests"],
+        text: "Certificate preparation and university admission.",
+        tags: ["Certificate", "Applicants"],
       },
     },
   },
   gallery: {
-    eyebrow: "Gallery",
-    title: "Life at our center",
-    subtitle: "Moments from lessons, events and achievements.",
+    title: "Moments from our life",
+    subtitle: "Our students, lessons and events.",
     more: "More on Instagram",
-    captions: ["In class", "IELTS mock test", "IT room", "Group lesson", "Certificates", "Events"],
+    captions: [
+      "Our students",
+      "IELTS Marathon — Bukhara",
+      "Modern classrooms",
+      "At the Youth Initiatives Marathon",
+      "Presenting our development plan",
+      "Officials visiting the center",
+    ],
   },
   results: {
-    eyebrow: "Results",
-    title: "The goal is a real result",
-    subtitle: "In every subject we set the goal up front and guide each student to it step by step.",
+    title: "A foreign language + IT = open doors",
+    subtitle:
+      "A language certificate and an IT profession take a student about 1.5 years. We set the goal up front and guide every student to it step by step.",
     outcomes: [
-      { title: "IELTS & CEFR certificate", text: "Mock tests that prepare for the real exam and the target score." },
-      { title: "University admission", text: "Solid preparation in history, law, chemistry, biology and maths." },
-      { title: "Confident speaking", text: "Speaking English and Russian with confidence — outside the classroom too." },
-      { title: "Future careers", text: "Modern skills through IT basics and hands-on projects." },
+      { title: "IELTS & CEFR certificate", text: "The key to studying abroad, scholarships and good jobs." },
+      { title: "University admission", text: "Solid preparation for medical and top universities and Presidential Schools." },
+      { title: "Confident speaking", text: "Speaking English, Russian and Turkish with confidence." },
+      { title: "A career in IT", text: "Web design, frontend, backend and AI — with real projects." },
     ],
     wall: "Our pride",
     channel: {
@@ -389,16 +411,19 @@ const en: Dictionary = {
     },
   },
   contact: {
-    eyebrow: "Contact",
-    title: "Have questions? Get in touch!",
-    subtitle: "Message us to learn about courses, prices and the schedule.",
-    telegram: { title: "Telegram", text: "News, announcements and results", action: "Subscribe" },
-    instagram: { title: "Instagram", text: "Moments from lessons and events", action: "Follow" },
+    title: "Get in touch",
+    subtitle: "Call or message us to learn about courses, prices and the schedule.",
+    telegram: { title: "Telegram", action: "Message" },
+    instagram: { title: "Instagram", action: "Follow" },
     phone: "Phone",
+    call: "Call",
     address: "Address",
+    map: "Open map",
+    hours: "Opening hours",
+    hoursValue: "Mon–Sat 9:00–19:00 · Sun 9:00–14:00",
   },
   footer: {
-    tagline: "Towards the future with knowledge.",
+    tagline: "Master the profession of the future.",
     rights: "All rights reserved.",
     staff: "Staff sign-in",
   },

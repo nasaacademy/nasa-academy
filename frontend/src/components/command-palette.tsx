@@ -68,7 +68,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
       <div
         role="dialog"
         aria-label="Search"
-        className="w-full max-w-xl overflow-hidden rounded-3xl bg-white shadow-[0_20px_60px_rgba(0,0,0,0.18)]"
+        className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-[0_20px_60px_rgba(0,0,0,0.18)]"
       >
         <div className="flex items-center gap-3 border-b border-line px-5">
           <Search size={18} className="text-muted" />
@@ -104,7 +104,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
                 onMouseMove={() => setActive(i)}
                 onClick={() => choose(item)}
                 className={cx(
-                  "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left",
+                  "flex h-11 w-full items-center justify-between gap-3 rounded-xl px-3 text-left",
                   i === active && "bg-surface",
                 )}
               >

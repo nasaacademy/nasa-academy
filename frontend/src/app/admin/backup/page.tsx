@@ -74,15 +74,12 @@ export default function BackupPage() {
 
   return (
     <>
-      <PageHeader title="Backup" subtitle="Export or restore groups and students as a CSV file." />
+      <PageHeader title="Backup" />
 
-      <div className="grid gap-3 md:grid-cols-2">
-        <section className="flex flex-col rounded-3xl bg-surface p-6">
-          <h2 className="text-[17px] font-semibold tracking-[-0.02em]">Export</h2>
-          <p className="mt-1 text-sm text-muted">
-            One row per student with their group, schedule, phone, payment and notes. Opens in Excel and can be
-            imported back here.
-          </p>
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="flex flex-col rounded-2xl border border-line p-6">
+          <h2 className="text-base font-semibold">Export</h2>
+          <p className="mt-1 text-sm text-muted">Download all groups and students as a CSV file. Opens in Excel.</p>
           <p className="mt-6 text-sm">
             {groups.length} groups · {students.length} students
           </p>
@@ -93,12 +90,9 @@ export default function BackupPage() {
           </div>
         </section>
 
-        <section className="flex flex-col rounded-3xl bg-surface p-6">
-          <h2 className="text-[17px] font-semibold tracking-[-0.02em]">Import</h2>
-          <p className="mt-1 text-sm text-muted">
-            New groups and students are added. Students already here (same group and name) get their phone,
-            payment and notes updated from the file. Nothing is deleted.
-          </p>
+        <section className="flex flex-col rounded-2xl border border-line p-6">
+          <h2 className="text-base font-semibold">Import</h2>
+          <p className="mt-1 text-sm text-muted">Adds new records and updates existing ones. Nothing is deleted.</p>
           <input
             ref={file}
             type="file"
@@ -115,7 +109,6 @@ export default function BackupPage() {
               <Button
                 onClick={() => file.current?.click()}
                 disabled={reading.busy || applying.busy}
-                className="bg-white hover:bg-line"
               >
                 <Upload size={15} /> Choose CSV file
               </Button>
@@ -127,10 +120,10 @@ export default function BackupPage() {
       </div>
 
       {pending && plan && (
-        <section className="mt-3 rounded-3xl border border-line p-6">
+        <section className="mt-6 rounded-2xl border border-line p-6">
           <div className="flex items-center gap-2">
             <FileUp size={16} className="text-muted" />
-            <h2 className="truncate text-[17px] font-semibold tracking-[-0.02em]">{pending.name}</h2>
+            <h2 className="truncate text-base font-semibold">{pending.name}</h2>
           </div>
 
           <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -180,8 +173,8 @@ export default function BackupPage() {
 
 function Count({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl bg-surface p-3">
-      <dt className="text-xs text-muted">{label}</dt>
+    <div className="rounded-xl bg-surface p-4">
+      <dt className="text-sm text-muted">{label}</dt>
       <dd className="mt-1 text-xl font-semibold tabular-nums">{value}</dd>
     </div>
   );

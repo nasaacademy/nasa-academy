@@ -1,18 +1,24 @@
 import type { PaymentStatus } from "./types";
 
-// One hue per status, shared by badges and charts.
-// Validated with the dataviz palette checker on #fff (all pairs pass CVD + normal-vision floors).
-export const STATUS_COLORS: Record<PaymentStatus, string> = {
-  paid: "#079455", // green
-  partial: "#e0a100", // amber
-  unpaid: "#f04438", // red
-  overdue: "#6941c6", // violet
+// One hue per status: green paid, orange partial, red unpaid, purple overdue.
+// `dot` is also used for the Overview bar, so badge and chart always match.
+export const STATUS_TONES: Record<PaymentStatus, { dot: string; text: string; bg: string }> = {
+  paid: { dot: "#16a34a", text: "#15803d", bg: "#dcfce7" },
+  partial: { dot: "#f97316", text: "#c2410c", bg: "#ffedd5" },
+  unpaid: { dot: "#ef4444", text: "#b42318", bg: "#fee4e2" },
+  overdue: { dot: "#7c3aed", text: "#6d28d9", bg: "#ede9fe" },
 };
 
-// Tinted badge styles: clearly coloured background, dark text of the same hue.
-export const STATUS_BADGE: Record<PaymentStatus, { bg: string; fg: string }> = {
-  paid: { bg: "#dcfae6", fg: "#067647" },
-  partial: { bg: "#fef0c7", fg: "#93370d" },
-  unpaid: { bg: "#fee4e2", fg: "#b42318" },
-  overdue: { bg: "#ebe9fe", fg: "#5925dc" },
+export const STATUS_COLORS: Record<PaymentStatus, string> = {
+  paid: STATUS_TONES.paid.dot,
+  partial: STATUS_TONES.partial.dot,
+  unpaid: STATUS_TONES.unpaid.dot,
+  overdue: STATUS_TONES.overdue.dot,
+};
+
+export const STATUS_LABELS: Record<PaymentStatus, string> = {
+  paid: "Paid",
+  partial: "Partial",
+  unpaid: "Unpaid",
+  overdue: "Overdue",
 };

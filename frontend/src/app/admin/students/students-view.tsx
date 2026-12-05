@@ -14,7 +14,6 @@ import {
   FormError,
   IconButton,
   Input,
-  Kbd,
   Modal,
   MoneyInput,
   PhoneInput,
@@ -75,8 +74,8 @@ function Students({ params }: { params: URLSearchParams }) {
         <Button onClick={() => setConfirmReset(true)}>
           <RotateCcw size={15} /> New month
         </Button>
-        <Button variant="primary" onClick={editor.create}>
-          <Plus size={16} /> Add student <Kbd className="ml-1 border-white/25 text-white/70">N</Kbd>
+        <Button variant="primary" onClick={editor.create} title="Shortcut: N">
+          <Plus size={16} /> Add student
         </Button>
       </PageHeader>
 
@@ -101,18 +100,18 @@ function Students({ params }: { params: URLSearchParams }) {
           <table className="w-full min-w-180 text-sm">
             <thead>
               <tr className="border-b border-line text-left text-[13px] text-muted">
-                <th className="py-3 pr-4 font-normal">Name</th>
-                <th className="py-3 pr-4 font-normal">Group</th>
-                <th className="py-3 pr-4 font-normal">Phone</th>
-                <th className="py-3 pr-4 text-right font-normal">Monthly</th>
-                <th className="py-3 pr-4 font-normal">Payment</th>
-                <th className="py-3 font-normal" />
+                <th className="h-11 pr-4 font-normal">Name</th>
+                <th className="h-11 pr-4 font-normal">Group</th>
+                <th className="h-11 pr-4 font-normal">Phone</th>
+                <th className="h-11 pr-4 text-right font-normal">Monthly</th>
+                <th className="h-11 pr-4 font-normal">Payment</th>
+                <th className="h-11 font-normal" />
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {rows.map((s) => (
                 <tr key={s.id}>
-                  <td className="py-2.5 pr-4">
+                  <td className="py-3 pr-4">
                     <div className="flex items-center gap-3">
                       <Avatar text={initials(s)} />
                       <div className="min-w-0">
@@ -121,15 +120,15 @@ function Students({ params }: { params: URLSearchParams }) {
                       </div>
                     </div>
                   </td>
-                  <td className="py-2.5 pr-4 text-muted">{groupName.get(s.group_id ?? "") ?? "—"}</td>
-                  <td className="py-2.5 pr-4 whitespace-nowrap text-muted tabular-nums">{s.phone || "—"}</td>
-                  <td className="py-2.5 pr-4 text-right">
+                  <td className="py-3 pr-4 text-muted">{groupName.get(s.group_id ?? "") ?? "—"}</td>
+                  <td className="py-3 pr-4 whitespace-nowrap text-muted tabular-nums">{s.phone || "—"}</td>
+                  <td className="py-3 pr-4 text-right">
                     <Money value={s.monthly_payment} />
                   </td>
-                  <td className="py-2.5 pr-4">
+                  <td className="py-3 pr-4">
                     <StatusBadge status={s.payment_status} />
                   </td>
-                  <td className="py-2.5 text-right whitespace-nowrap">
+                  <td className="py-3 text-right whitespace-nowrap">
                     <IconButton label="Edit" onClick={() => editor.edit(s)}>
                       <Pencil size={15} />
                     </IconButton>

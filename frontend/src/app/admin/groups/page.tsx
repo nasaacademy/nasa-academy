@@ -13,7 +13,6 @@ import {
   FormError,
   IconButton,
   Input,
-  Kbd,
   Modal,
   MoneyInput,
   Money,
@@ -60,7 +59,7 @@ export default function GroupsPage() {
 
   return (
     <>
-      <PageHeader title="Groups" subtitle={`${groups.length} active groups`}>
+      <PageHeader title="Groups" subtitle={`${groups.length} active`}>
         <SearchBox value={query} onChange={setQuery} placeholder="Group or subject…" />
         <FilterSelect value={mentorId} onChange={setMentorId} active={!!mentorId}>
           <option value="">All mentors</option>
@@ -70,8 +69,8 @@ export default function GroupsPage() {
             </option>
           ))}
         </FilterSelect>
-        <Button variant="primary" onClick={editor.create}>
-          <Plus size={16} /> Add group <Kbd className="ml-1 border-white/25 text-white/70">N</Kbd>
+        <Button variant="primary" onClick={editor.create} title="Shortcut: N">
+          <Plus size={16} /> Add group
         </Button>
       </PageHeader>
 
@@ -84,7 +83,7 @@ export default function GroupsPage() {
           {shown.map((g) => {
             const s = stats.get(g.id);
             return (
-              <article key={g.id} className="flex flex-col rounded-3xl bg-surface p-5">
+              <article key={g.id} className="flex flex-col rounded-2xl border border-line bg-white p-5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <h2 className="text-[17px] font-semibold tracking-[-0.02em]">{g.name}</h2>
@@ -92,43 +91,39 @@ export default function GroupsPage() {
                       {[g.subject, mentorName.get(g.mentor_id ?? "") ?? "No mentor"].filter(Boolean).join(" · ")}
                     </p>
                   </div>
-                  <div className="-mt-1 -mr-2 flex shrink-0">
-                    <IconButton label="Edit" onClick={() => editor.edit(g)} className="hover:bg-white">
+                  <div className="-mt-2 -mr-2 flex shrink-0">
+                    <IconButton label="Edit" onClick={() => editor.edit(g)}>
                       <Pencil size={15} />
                     </IconButton>
-                    <IconButton
-                      label="Delete"
-                      onClick={() => onDelete(g)}
-                      className="hover:bg-white hover:text-danger"
-                    >
+                    <IconButton label="Delete" onClick={() => onDelete(g)} className="hover:text-danger">
                       <Trash2 size={15} />
                     </IconButton>
                   </div>
                 </div>
 
-                <p className="mt-3 text-[13px] text-ink">{schedule(g)}</p>
+                <p className="mt-3 text-sm text-ink">{schedule(g)}</p>
 
-                <dl className="mt-6 grid grid-cols-2 gap-2">
-                  <div className="rounded-2xl bg-white p-3">
-                    <dt className="text-xs text-muted">Students</dt>
-                    <dd className="mt-1 text-xl font-semibold tabular-nums">{s?.students ?? 0}</dd>
+                <dl className="mt-5 flex gap-8 border-t border-line pt-4 text-sm">
+                  <div>
+                    <dt className="text-muted">Students</dt>
+                    <dd className="mt-0.5 text-lg font-semibold tabular-nums">{s?.students ?? 0}</dd>
                   </div>
-                  <div className="rounded-2xl bg-white p-3">
-                    <dt className="text-xs text-muted">Monthly revenue</dt>
-                    <dd className="mt-1 text-xl font-semibold">
+                  <div>
+                    <dt className="text-muted">Monthly</dt>
+                    <dd className="mt-0.5 text-lg font-semibold">
                       <Money value={s?.expected ?? 0} />
                     </dd>
                   </div>
                 </dl>
 
-                <div className="mt-4 flex gap-2">
+                <div className="mt-5 flex gap-2">
                   <Link
                     href={`/admin/students?group=${g.id}`}
-                    className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-primary text-sm font-medium text-white hover:bg-primary/90"
+                    className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl border border-line text-sm font-medium text-ink hover:bg-surface"
                   >
-                    View students <ArrowRight size={14} />
+                    Students <ArrowRight size={15} />
                   </Link>
-                  <Button onClick={() => copyRoster(g)} className={cx("bg-white hover:bg-line")}>
+                  <Button onClick={() => copyRoster(g)} title="Copy names and phones">
                     {copied === g.id ? <Check size={15} /> : <Copy size={15} />}
                     {copied === g.id ? "Copied" : "Copy"}
                   </Button>
@@ -214,8 +209,10 @@ function GroupForm({ group, onClose }: { group: Group | null; onClose: () => voi
                 key={d}
                 onClick={() => toggleDay(d)}
                 className={cx(
-                  "h-9 min-w-12 rounded-full px-3 text-sm",
-                  form.days.includes(d) ? "bg-primary font-medium text-white" : "bg-surface text-ink hover:bg-line",
+                  "h-10 min-w-12 rounded-xl border px-3 text-sm",
+                  form.days.includes(d)
+                    ? "border-primary bg-primary/5 font-medium text-primary"
+                    : "border-line text-ink hover:bg-surface",
                 )}
               >
                 {d}
